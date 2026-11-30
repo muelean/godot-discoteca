@@ -70,9 +70,10 @@ var capa_minijuego: CanvasLayer
 var fundido: ColorRect
 var carga                         # transiciones y pantalla de carga (comun/pantalla_carga.gd)
 var sonidos := {}
-var musica: AudioStreamPlayer       # música de ambiente del mapa (se apaga durante los minijuegos)
-const VOLUMEN_MUSICA := -6.0       # dB con el deslizador al 100 %
-var volumen_musica := 1.0           # 0-1, se cambia en la pausa
+# variables kick reactiva
+const KICK_ZOOM := 0.012
+const KICK_DESTELLO := 0.10
+var destello: ColorRect
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -98,6 +99,15 @@ func _ready() -> void:
 	mundo.add_child(animacion.suelo)
 	mundo.add_child(animacion)
 	mundo.add_child(animacion.aire)
+	# destello en cada kick
+	destello = ColorRect.new()
+	destello.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	destello.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	destello.color = Color(0, 0, 0, 0)
+	var suma := CanvasItemMaterial.new()
+	suma.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD   # ilumina, no tapa
+	destello.material = suma
+	vista.add_child(destello)
 	capa_alertas = Control.new()
 	capa_alertas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	capa_alertas.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -134,16 +144,7 @@ func _ready() -> void:
 		p.volume_db = -6.0
 		add_child(p)
 		sonidos[n] = p
-	# nueva musica Muela
-	musica = AudioStreamPlayer.new()
-	var pista = load("res://mapa/musica/discoteca-principal.ogg")
-	pista.loop = true
-	pista.loop_offset = 19.2   # al acabar vuelve al compás 9 (8 compases de intro × 2,4 s)
-	musica.stream = pista
-	add_child(musica)
-	poner_volumen_musica(volumen_musica)
-	musica.play()
-	
+	Musica.poner("mapa", 0.5)   # la música la lleva el autoload comun/musica.gd
 	PartidaBarra.empezar_partida_discoteca()   # la barra (Copas) empieza de cero en cada partida
 	actualizar_hud()
 	mostrar_inicio_noche()
@@ -195,8 +196,9 @@ func mover_camara(delta: float) -> void:
 	aplicar_camara()
 
 func aplicar_camara() -> void:
-	mundo.scale = Vector2(zoom, zoom)
-	mundo.position = camara
+	var f: float = 1.0 + KICK_ZOOM * Musica.golpe
+	mundo.scale = Vector2(zoom, zoom) * f
+	mundo.position = Vector2(960, 540) - (Vector2(960, 540) - camara) * f
 	for a in capa_alertas.get_children():
 		a.colocar(a_camara(a.punto))
 
@@ -223,6 +225,7 @@ func dibujar_indicador() -> void:
 # ====================== RELOJ ======================
 
 func _process(delta: float) -> void:
+	actualizar_destello()   # destello en cada kick (Musica.golpe)
 	if vista.visible:
 		mover_camara(delta)
 		indicador.queue_redraw()
@@ -314,7 +317,7 @@ func lanzar_minijuego() -> void:
 	if pendiente:
 		ruta = ESCENA_PENDIENTE
 	# transición: barras de neón que tapan el mapa y tarjeta de carga del minijuego
-	fundir_musica(false)
+	Musica.poner(id)   # cambia al ambiente del minijuego (pista, volumen, lowpass)
 	await carga.cubrir()
 	for a in capa_alertas.get_children():
 		a.queue_free()
@@ -363,7 +366,7 @@ func _on_minijuego_terminado(resultado: Dictionary) -> void:
 	estado = "corriendo"
 	aviso_texto.text = ""
 	reconstruir_agenda()
-	fundir_musica(true)
+	Musica.poner("mapa")
 	await carga.esperar(1.1)
 	await carga.descubrir()
 
@@ -461,7 +464,7 @@ func pausar() -> void:
 	col.add_child(deslizador("Volumen general", db_to_linear(AudioServer.get_bus_volume_db(0)), func(v: float):
 		AudioServer.set_bus_volume_db(0, linear_to_db(maxf(v, 0.0001)))
 		AudioServer.set_bus_mute(0, v <= 0.001)))
-	col.add_child(deslizador("Música del mapa", volumen_musica, poner_volumen_musica))
+	col.add_child(deslizador("Música", Musica.volumen_usuario, Musica.volumen))
 	col.add_child(centrado(boton("Reiniciar la noche", func():
 		for a in capa_alertas.get_children(): a.queue_free()
 		alerta_actual = null
@@ -690,24 +693,11 @@ func deslizador(texto: String, valor: float, al_cambiar: Callable) -> HBoxContai
 	fila.add_child(d)
 	return centrado(fila)
 
-func poner_volumen_musica(v: float) -> void:
-	volumen_musica = v
-	musica.volume_db = VOLUMEN_MUSICA + linear_to_db(maxf(v, 0.0001))
-
-# Baja la música al ir a un minijuego y la vuelve a subir al volver al mapa
-func fundir_musica(encender: bool) -> void:
-	var destino := VOLUMEN_MUSICA + linear_to_db(maxf(volumen_musica, 0.0001))
-	var tw := create_tween()
-	if encender:
-		if musica.stream_paused:
-			musica.stream_paused = false   # sigue donde se quedó
-		elif not musica.playing:
-			musica.volume_db = -60.0
-			musica.play()
-		tw.tween_property(musica, "volume_db", destino, 1.0)
-	else:
-		tw.tween_property(musica, "volume_db", -60.0, 0.6)
-		tw.tween_callback(func(): musica.stream_paused = true)
+# Destello rosa/cian en cada kick (el golpe lo calcula el autoload Musica)
+func actualizar_destello() -> void:
+	var g: float = Musica.golpe if vista.visible else 0.0
+	var c := Estilo.ROSA if Musica.golpes % 2 == 0 else Estilo.CIAN
+	destello.color = Color(c, KICK_DESTELLO * g)
 
 func centrado(n: Control) -> Control:
 	n.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

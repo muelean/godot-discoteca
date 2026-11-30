@@ -76,6 +76,12 @@ var panel_final: Control
 var panel_pausa: Control
 var raton_antes_pausa := Input.MOUSE_MODE_VISIBLE
 
+# variables y constantes kick minijuegos
+const KICK_ZOOM := 0.008
+const KICK_DESTELLO := 0.08
+var destello: ColorRect
+var escala := 1.0
+
 ## El contenedor del juego: decide qué clics y teclas le llegan al minijuego.
 class Contenedor extends SubViewportContainer:
 	var adaptador
@@ -90,7 +96,7 @@ func _ready() -> void:
 	fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	fondo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(fondo)
-	var escala := minf(PANTALLA.x / TAM.x, PANTALLA.y / TAM.y)
+	escala = minf(PANTALLA.x / TAM.x, PANTALLA.y / TAM.y)
 	var fondo_juego := ColorRect.new()
 	fondo_juego.color = FONDOS.get(id_minijuego, Color(0.03, 0.02, 0.06))
 	fondo_juego.size = TAM * escala
@@ -104,6 +110,16 @@ func _ready() -> void:
 	contenedor.scale = Vector2(escala, escala)
 	contenedor.position = (PANTALLA - TAM * escala) / 2.0
 	add_child(contenedor)
+	
+	# destellos
+	destello = ColorRect.new()
+	destello.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	destello.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var suma := CanvasItemMaterial.new()
+	suma.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	destello.material = suma
+	add_child(destello)
+	
 	vista_juego = SubViewport.new()
 	vista_juego.size = Vector2i(TAM)
 	vista_juego.transparent_bg = true
@@ -120,6 +136,15 @@ func _ready() -> void:
 
 func noche() -> int:
 	return clampi(dificultad, 1, 3)
+
+
+func _process(_delta: float) -> void:
+	var g: float = Musica.golpe if not acabado and panel_pausa == null else 0.0
+	var f := 1.0 + KICK_ZOOM * g
+	contenedor.scale = Vector2(escala, escala) * f
+	contenedor.position = (PANTALLA - TAM * escala * f) / 2.0
+	var c := Estilo.ROSA if Musica.golpes % 2 == 0 else Estilo.CIAN
+	destello.color = Color(c, KICK_DESTELLO * g)
 
 func configurar() -> void:
 	if "standalone" in juego:

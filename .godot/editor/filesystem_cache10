@@ -1,5 +1,5 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1796032873
+::res://::1796034610
 icon.png::CompressedTexture2D::2642357682655559384::1795771818::1796032449::1::::<><><>0<>0<>e119f40f5f1f9f5cd0f2dd11963dff62<>res://.godot/imported/icon.png-487276ed1e3a0c39cad0279d744ee560.ctex::
 LEEME.md::TextFile::-1::1795820868::0::1::::<><><>0<>0<><>::
 README.md::TextFile::-1::1796032873::0::1::::<><><>0<>0<><>::
@@ -14,12 +14,12 @@ Boldonse-Regular.ttf::FontFile::7506038863743599878::1795771818::1796032449::1::
 Outfit-Bold.ttf::FontFile::1025764480294605366::1795771818::1796032449::1::::<><><>0<>0<>0e902b5f7cb487745df3605fcccca638<>res://.godot/imported/Outfit-Bold.ttf-29d696b50956006cbdab08933efad642.fontdata::
 Outfit-OFL.txt::TextFile::-1::1795771818::0::1::::<><><>0<>0<><>::
 Outfit-Regular.ttf::FontFile::3400500607512946357::1795771818::1796032449::1::::<><><>0<>0<>991f8fd0a0d106a47c47e1329829cb2b<>res://.godot/imported/Outfit-Regular.ttf-0a5ff3c7dfd7f3cb4aeaec468f6b7a5a.fontdata::
-::res://mapa/::1796033160
+::res://mapa/::1796034610
 alerta.gd::GDScript::3980681157571798507::1795820670::0::1::::<>Control<><>0<>0<><>::
 animacion_mapa.gd::GDScript::7729964415816164070::1795771818::0::1::::<>Control<><>0<>0<><>::
 fondo_mapa.jpg::CompressedTexture2D::9171861030611037498::1795771818::1796032450::1::::<><><>0<>0<>508041881478c57fa8e1bf9013d419ce<>res://.godot/imported/fondo_mapa.jpg-135064f7d2ffe4e54008d85e73572b81.ctex::
-mapa.gd::GDScript::4065406341952764558::1795820662::0::1::::<>Control<><>0<>0<><>::
-mapa.tscn::PackedScene::-1::1795771818::0::1::::<><><>0<>0<><>::res://mapa/mapa.gd
+mapa.gd::GDScript::4065406341952764558::1796034610::0::1::::<>Control<><>0<>0<><>::
+mapa.tscn::PackedScene::2837256349088277851::1796034610::0::1::::<><><>0<>0<><>::uid://bx6kwbwg0k2ww::::res://mapa/mapa.gd
 programa_noche.gd::GDScript::7420645308649222100::1795820670::0::1::::ProgramaNoche<>RefCounted<><>0<>0<><>::
 ::res://mapa/iconos/::1796032450
 acceso.png::CompressedTexture2D::1177008319350883568::1795771818::1796032450::1::::<><><>0<>0<>bad8d8ab7bd9a14bc252e6e4e1cbaf6f<>res://.godot/imported/acceso.png-1a8b737fc88145fb64dc7a2e1c5c4a49.ctex::
@@ -30,8 +30,8 @@ exclamacion.png::CompressedTexture2D::5317742210168744264::1795771818::179603245
 pota.png::CompressedTexture2D::6529375147792860453::1795771818::1796032450::1::::<><><>0<>0<>294dbf62db856ede25da71d490ea43bd<>res://.godot/imported/pota.png-55f615befd8d1f2edf4fe384c6ee793f.ctex::
 taser.png::CompressedTexture2D::5315214824912790226::1795771818::1796032450::1::::<><><>0<>0<>bee5d0ae2b624c6a658cccd819ab88a7<>res://.godot/imported/taser.png-e8241422d21ea6ca3bafc80cbe949860.ctex::
 wc.png::CompressedTexture2D::7582482020655502694::1795771818::1796032450::1::::<><><>0<>0<>983358adf577f5ab34c82697017fcb8d<>res://.godot/imported/wc.png-bc1b2639687095bb6a5ab35608303d56.ctex::
-::res://mapa/musica/::1796033178
-discoteca-principal.ogg::AudioStreamOggVorbis::5764112551341494406::1795810988::1796033202::1::::<><><>0<>0<>5951a373be3d92801b1f51798182b5d4<>res://.godot/imported/discoteca-principal.ogg-caab1c3601c71956b40d4dc4a5df0b9b.oggvorbisstr::
+::res://mapa/musica/::1796034610
+discoteca-principal.ogg::AudioStreamOggVorbis::5764112551341494406::1796034610::1796034639::1::::<><><>0<>0<>5951a373be3d92801b1f51798182b5d4<>res://.godot/imported/discoteca-principal.ogg-caab1c3601c71956b40d4dc4a5df0b9b.oggvorbisstr::
 ::res://mapa/sonidos/::1796032451
 alerta.wav::AudioStreamWAV::4447211847681445295::1795771818::1796032451::1::::<><><>0<>0<>ebf23bdc2545ae9401f32b7c5fe7d5ca<>res://.godot/imported/alerta.wav-94a987c4d3926fd4bc73128a8041beba.sample::
 clic.wav::AudioStreamWAV::1193987761621481031::1795771818::1796032451::1::::<><><>0<>0<>88feef15935c24e201f1a8371e98df60<>res://.godot/imported/clic.wav-3865db4b5191fa8f48622b7f2523a866.sample::
