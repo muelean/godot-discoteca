@@ -1,0 +1,319 @@
+[gd_scene load_steps=29 format=3]
+
+[ext_resource type="Script" path="res://minijuegos/copas/scripts/minijuego.gd" id="s_mini"]
+[ext_resource type="Script" path="res://minijuegos/copas/scripts/ingrediente.gd" id="s_ing"]
+[ext_resource type="Script" path="res://minijuegos/copas/scripts/vaso.gd" id="s_vaso"]
+[ext_resource type="Script" path="res://minijuegos/copas/scripts/medidor.gd" id="s_med"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/Fondo_Barra.jpg" id="t_fondo"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/botellas/ron_cajon.png" id="c_ron"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/botellas/ron_completa.png" id="f_ron"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/botellas/vodka_cajon.png" id="c_vodka"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/botellas/vodka_completa.png" id="f_vodka"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/botellas/ginebra_cajon.png" id="c_ginebra"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/botellas/ginebra_completa.png" id="f_ginebra"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/botellas/whisky_cajon.png" id="c_whisky"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/botellas/whisky_completa.png" id="f_whisky"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/botellas/licor67_cajon.png" id="c_licor67"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/botellas/licor67_completa.png" id="f_licor67"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/botellas/jager_cajon.png" id="c_jager"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/botellas/jager_completa.png" id="f_jager"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/objetos/hielo.png" id="o_hielo"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/objetos/rodaja_limon.png" id="o_rodaja_limon"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/objetos/rodaja_naranja.png" id="o_rodaja_naranja"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/objetos/aceitunas.png" id="o_aceitunas"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/objetos/lata_naranja.png" id="o_lata_naranja"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/objetos/lata_cola.png" id="o_lata_cola"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/objetos/lata_limon.png" id="o_lata_limon"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/objetos/lata_sprite.png" id="o_lata_sprite"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/objetos/lata_energetica.png" id="o_lata_energetica"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/objetos/botella_agua.png" id="o_agua"]
+[ext_resource type="Texture2D" path="res://minijuegos/copas/assets/objetos/botella_vino.png" id="o_vino"]
+
+[node name="MinijuegoCopas" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("s_mini")
+
+[node name="FondoBarra" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("t_fondo")
+expand_mode = 1
+
+[node name="Clientes" type="Control" parent="."]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Ingredientes" type="Control" parent="."]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="BotellaRon" type="Control" parent="Ingredientes"]
+layout_mode = 0
+offset_left = 457.3
+offset_top = 741.8
+offset_right = 527.8
+offset_bottom = 951.3
+script = ExtResource("s_ing")
+nombre_bebida = "Ron"
+textura_cajon = ExtResource("c_ron")
+textura_arrastre = ExtResource("f_ron")
+escala_arrastre = 0.7
+
+[node name="BotellaVodka" type="Control" parent="Ingredientes"]
+layout_mode = 0
+offset_left = 532.7
+offset_top = 730.5
+offset_right = 596.9
+offset_bottom = 940.8
+script = ExtResource("s_ing")
+nombre_bebida = "Vodka"
+textura_cajon = ExtResource("c_vodka")
+textura_arrastre = ExtResource("f_vodka")
+escala_arrastre = 0.7
+
+[node name="BotellaGinebra" type="Control" parent="Ingredientes"]
+layout_mode = 0
+offset_left = 600.4
+offset_top = 756.6
+offset_right = 671.7
+offset_bottom = 942.2
+script = ExtResource("s_ing")
+nombre_bebida = "Ginebra"
+textura_cajon = ExtResource("c_ginebra")
+textura_arrastre = ExtResource("f_ginebra")
+escala_arrastre = 0.7
+
+[node name="BotellaWhisky" type="Control" parent="Ingredientes"]
+layout_mode = 0
+offset_left = 677.2
+offset_top = 753.0
+offset_right = 745.0
+offset_bottom = 940.8
+script = ExtResource("s_ing")
+nombre_bebida = "Whisky"
+textura_cajon = ExtResource("c_whisky")
+textura_arrastre = ExtResource("f_whisky")
+escala_arrastre = 0.7
+
+[node name="BotellaLicor67" type="Control" parent="Ingredientes"]
+layout_mode = 0
+offset_left = 746.4
+offset_top = 728.4
+offset_right = 821.8
+offset_bottom = 940.8
+script = ExtResource("s_ing")
+nombre_bebida = "Licor 67"
+textura_cajon = ExtResource("c_licor67")
+textura_arrastre = ExtResource("f_licor67")
+escala_arrastre = 0.7
+
+[node name="BotellaJager" type="Control" parent="Ingredientes"]
+layout_mode = 0
+offset_left = 825.3
+offset_top = 764.3
+offset_right = 904.8
+offset_bottom = 940.8
+script = ExtResource("s_ing")
+nombre_bebida = "Jägermeister"
+textura_cajon = ExtResource("c_jager")
+textura_arrastre = ExtResource("f_jager")
+escala_arrastre = 0.7
+
+[node name="ZonaHielo" type="Control" parent="Ingredientes"]
+layout_mode = 0
+offset_left = 526.0
+offset_top = 672.0
+offset_right = 902.0
+offset_bottom = 728.0
+script = ExtResource("s_ing")
+nombre_bebida = "Hielo"
+textura_arrastre = ExtResource("o_hielo")
+escala_arrastre = 0.8
+es_hielo = true
+
+[node name="ZonaAceitunas" type="Control" parent="Ingredientes"]
+layout_mode = 0
+offset_left = 925.0
+offset_top = 595.0
+offset_right = 1015.0
+offset_bottom = 680.0
+script = ExtResource("s_ing")
+nombre_bebida = "Aceitunas"
+textura_arrastre = ExtResource("o_aceitunas")
+escala_arrastre = 1.0
+clase = "tapa"
+
+[node name="ZonaRodajaNaranja" type="Control" parent="Ingredientes"]
+layout_mode = 0
+offset_left = 1020.0
+offset_top = 595.0
+offset_right = 1110.0
+offset_bottom = 680.0
+script = ExtResource("s_ing")
+nombre_bebida = "Rodaja de naranja"
+textura_arrastre = ExtResource("o_rodaja_naranja")
+escala_arrastre = 0.6
+clase = "adorno"
+
+[node name="ZonaRodajaLimon" type="Control" parent="Ingredientes"]
+layout_mode = 0
+offset_left = 1115.0
+offset_top = 595.0
+offset_right = 1205.0
+offset_bottom = 680.0
+script = ExtResource("s_ing")
+nombre_bebida = "Rodaja de limón"
+textura_arrastre = ExtResource("o_rodaja_limon")
+escala_arrastre = 0.6
+clase = "adorno"
+
+[node name="ZonaTablaLimon" type="Control" parent="Ingredientes"]
+layout_mode = 0
+offset_left = 940.0
+offset_top = 688.0
+offset_right = 1250.0
+offset_bottom = 770.0
+script = ExtResource("s_ing")
+nombre_bebida = "Rodaja de limón"
+textura_arrastre = ExtResource("o_rodaja_limon")
+escala_arrastre = 0.6
+clase = "adorno"
+
+[node name="ZonaNaranja" type="Control" parent="Ingredientes"]
+layout_mode = 0
+offset_left = 1445.0
+offset_top = 818.0
+offset_right = 1661.0
+offset_bottom = 909.0
+script = ExtResource("s_ing")
+nombre_bebida = "Refresco de naranja"
+textura_arrastre = ExtResource("o_lata_naranja")
+escala_arrastre = 1.0
+
+[node name="ZonaCola" type="Control" parent="Ingredientes"]
+layout_mode = 0
+offset_left = 1445.0
+offset_top = 919.0
+offset_right = 1661.0
+offset_bottom = 1011.0
+script = ExtResource("s_ing")
+nombre_bebida = "Refresco de cola"
+textura_arrastre = ExtResource("o_lata_cola")
+escala_arrastre = 1.0
+
+[node name="ZonaSprite" type="Control" parent="Ingredientes"]
+layout_mode = 0
+offset_left = 1704.0
+offset_top = 818.0
+offset_right = 1910.0
+offset_bottom = 909.0
+script = ExtResource("s_ing")
+nombre_bebida = "Sprite"
+textura_arrastre = ExtResource("o_lata_sprite")
+escala_arrastre = 1.0
+
+[node name="ZonaLimon" type="Control" parent="Ingredientes"]
+layout_mode = 0
+offset_left = 1704.0
+offset_top = 919.0
+offset_right = 1910.0
+offset_bottom = 1011.0
+script = ExtResource("s_ing")
+nombre_bebida = "Refresco de limón"
+textura_arrastre = ExtResource("o_lata_limon")
+escala_arrastre = 1.0
+
+[node name="ZonaAgua" type="Control" parent="Ingredientes"]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 840.0
+offset_right = 415.0
+offset_bottom = 926.0
+script = ExtResource("s_ing")
+nombre_bebida = "Agua"
+textura_arrastre = ExtResource("o_agua")
+escala_arrastre = 0.9
+
+[node name="ZonaEnergetica" type="Control" parent="Ingredientes"]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 930.0
+offset_right = 415.0
+offset_bottom = 1015.0
+script = ExtResource("s_ing")
+nombre_bebida = "Energética"
+textura_arrastre = ExtResource("o_lata_energetica")
+escala_arrastre = 1.0
+
+[node name="ZonaVino" type="Control" parent="Ingredientes"]
+layout_mode = 0
+offset_left = 1745.0
+offset_top = 600.0
+offset_right = 1920.0
+offset_bottom = 705.0
+script = ExtResource("s_ing")
+nombre_bebida = "Vino"
+textura_arrastre = ExtResource("o_vino")
+escala_arrastre = 0.75
+
+[node name="BotellaServida" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 404.0
+offset_top = 385.0
+offset_right = 450.0
+offset_bottom = 515.0
+expand_mode = 1
+
+[node name="Vaso" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 405.0
+offset_right = 560.0
+offset_bottom = 515.0
+script = ExtResource("s_vaso")
+
+[node name="FlechaIzq" type="Button" parent="."]
+layout_mode = 0
+offset_left = 340.0
+offset_top = 468.0
+offset_right = 388.0
+offset_bottom = 516.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 26
+text = "<"
+
+[node name="FlechaDer" type="Button" parent="."]
+layout_mode = 0
+offset_left = 592.0
+offset_top = 468.0
+offset_right = 640.0
+offset_bottom = 516.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 26
+text = ">"
+
+[node name="NombreVaso" type="Label" parent="."]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 520.0
+offset_right = 660.0
+offset_bottom = 552.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "Cubata"
+horizontal_alignment = 1
+
+[node name="Medidor" type="Node" parent="."]
+script = ExtResource("s_med")
