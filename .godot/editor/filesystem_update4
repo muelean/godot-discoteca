@@ -1,2 +1,4 @@
 res://mapa/mapa.gd
 res://mapa/mapa.tscn
+res://comun/minijuego_adaptado.gd
+res://comun/musica.gd
