@@ -133,6 +133,10 @@ func _ready() -> void:
 	conectar()
 	# que el ratón y el teclado vayan directos al minijuego
 	contenedor.grab_focus.call_deferred()
+	
+	# para que se pueda escuchar con F6
+	if get_parent() == get_tree().root:
+		Musica.poner("id_minijuego")
 
 func noche() -> int:
 	return clampi(dificultad, 1, 3)

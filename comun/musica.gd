@@ -32,12 +32,18 @@ const PISTAS := {
 			"1111 1111 1111 1111 1111 1111 1111 1111"      # compases 57-64
 		),
 	},
+	"discoteca_jungle": {
+		"ruta": "res://mapa/musica/discoteca-jungle.ogg",
+		"bpm": 172.0,
+		"loop_offset": 7.15,
+	},
 }
 
 # volumen: dB que se suman a VOLUMEN_BASE · lowpass: frecuencia de corte en Hz · reactiva: si da golpes
 const AMBIENTES := {
 	"mapa":   {"pista": "discoteca_principal", "volumen": 0.0,  "lowpass": SIN_FILTRO, "reactiva": true},
 	"acceso": {"pista": "discoteca_principal", "volumen": 0.0, "lowpass": 1000.0,      "reactiva": false},
+	"taser":  {"pista": "discoteca_jungle", "volumen": 3.0, "lowpass": SIN_FILTRO, "reactiva": false},
 }
 const SILENCIO := {"pista": "", "volumen": 0.0, "lowpass": SIN_FILTRO, "reactiva": false}
 

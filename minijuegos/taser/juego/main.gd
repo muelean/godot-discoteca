@@ -282,7 +282,7 @@ func _crear_audio() -> void:
 	musica.volume_db = -9.0
 	musica.finished.connect(musica.play)    # por si el bucle nativo no actúa
 	add_child(musica)
-	musica.play()
+	# musica.play()
 
 
 # ------------------------------------------------------------------ pantallas
@@ -513,6 +513,11 @@ func _zumbar_acosador(s: Slot, pos: Vector2) -> void:
 	_sfx("ding")
 	sacudida = 4.0
 	_chispa(pos)
+	# Añadido por muela, destellos al acertar
+	var intensidad := minf(0.25 + combo * 0.03, 0.5)
+	var color := Color(1.0, 0.3, 0.8, intensidad) if combo % 2 == 0 else Color(0.3, 1.0, 1.0, intensidad)
+	_destello(color)
+	
 	_texto_flotante("+%d" % ganado, pos + Vector2(0.0, -70.0), Color(1.0, 0.95, 0.3), 44)
 	if combo >= 3:
 		_texto_flotante("RACHA x%d" % combo, pos + Vector2(0.0, -120.0), Color(0.5, 1.0, 1.0), 30)
@@ -728,7 +733,7 @@ func _sfx(nombre: String, vol: float = 0.0) -> void:
 		return
 	var p := AudioStreamPlayer.new()
 	p.stream = sonidos[nombre]
-	p.volume_db = vol
+	p.volume_db = vol - 8.0
 	add_child(p)
 	p.finished.connect(p.queue_free)
 	p.play()
@@ -749,3 +754,18 @@ func _texto_integrado(t: String) -> String:
 			continue
 		lineas.append(l.strip_edges(false, true))
 	return "\n".join(lineas).strip_edges()
+	
+	
+# Destellos para cada vez que le des a un viejo
+func _destello(color: Color, duracion_fx: float = 0.25) -> void:
+	var d := ColorRect.new()
+	d.size = Vector2(ANCHO, ALTO)
+	d.color = color
+	d.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	d.material = mat
+	fx.add_child(d)
+	var tw := create_tween()
+	tw.tween_property(d, "modulate:a", 0.0, duracion_fx).set_ease(Tween.EASE_OUT)
+	tw.tween_callback(d.queue_free)
