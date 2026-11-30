@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=2 format=3 uid="uid://bgongymflu3o6"]
 
-[ext_resource type="Script" path="res://mapa/mapa.gd" id="1"]
+[ext_resource type="Script" uid="uid://bx6kwbwg0k2ww" path="res://mapa/mapa.gd" id="1"]
 
 [node name="Mapa" type="Control"]
 layout_mode = 3

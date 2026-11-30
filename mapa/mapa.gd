@@ -71,7 +71,7 @@ var fundido: ColorRect
 var carga                         # transiciones y pantalla de carga (comun/pantalla_carga.gd)
 var sonidos := {}
 var musica: AudioStreamPlayer       # música de ambiente del mapa (se apaga durante los minijuegos)
-const VOLUMEN_MUSICA := -14.0       # dB con el deslizador al 100 %
+const VOLUMEN_MUSICA := -6.0       # dB con el deslizador al 100 %
 var volumen_musica := 1.0           # 0-1, se cambia en la pausa
 
 func _ready() -> void:
@@ -134,15 +134,16 @@ func _ready() -> void:
 		p.volume_db = -6.0
 		add_child(p)
 		sonidos[n] = p
+	# nueva musica Muela
 	musica = AudioStreamPlayer.new()
-	var pista: AudioStreamWAV = load("res://mapa/sonidos/musica.wav")
-	pista.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	pista.loop_begin = 0
-	pista.loop_end = int(pista.get_length() * pista.mix_rate)
+	var pista = load("res://mapa/musica/discoteca-principal.ogg")
+	pista.loop = true
+	pista.loop_offset = 19.2   # al acabar vuelve al compás 9 (8 compases de intro × 2,4 s)
 	musica.stream = pista
 	add_child(musica)
 	poner_volumen_musica(volumen_musica)
 	musica.play()
+	
 	PartidaBarra.empezar_partida_discoteca()   # la barra (Copas) empieza de cero en cada partida
 	actualizar_hud()
 	mostrar_inicio_noche()
@@ -698,13 +699,15 @@ func fundir_musica(encender: bool) -> void:
 	var destino := VOLUMEN_MUSICA + linear_to_db(maxf(volumen_musica, 0.0001))
 	var tw := create_tween()
 	if encender:
-		if not musica.playing:
+		if musica.stream_paused:
+			musica.stream_paused = false   # sigue donde se quedó
+		elif not musica.playing:
 			musica.volume_db = -60.0
 			musica.play()
 		tw.tween_property(musica, "volume_db", destino, 1.0)
 	else:
 		tw.tween_property(musica, "volume_db", -60.0, 0.6)
-		tw.tween_callback(musica.stop)
+		tw.tween_callback(func(): musica.stream_paused = true)
 
 func centrado(n: Control) -> Control:
 	n.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
