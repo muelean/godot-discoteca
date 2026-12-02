@@ -20,7 +20,6 @@ config/icon="res://icon.png"
 
 PartidaBarra="*res://minijuegos/copas/scripts/partida.gd"
 SonidoBarra="*res://minijuegos/copas/scripts/sonido.gd"
-MusicaPrincipal="*res://mapa/musica/discoteca-principal.ogg"
 Musica="*res://comun/musica.gd"
 
 [display]

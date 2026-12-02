@@ -83,6 +83,10 @@ const LUZ_COLA := Color(0.3, 0.28, 0.34)
 const POS_DNI := Vector2(655.0, 52.0)
 const POS_PORTAPAPELES := Vector2(1030.0, 8.0)
 const POS_MOVIL := Vector2(660.0, 312.0)
+# Zona escribible del papel del portapapeles (sin la pinza ni el margen rojo)
+const MARGEN_NORMAS := Vector2(44.0, 78.0)
+const ANCHO_NORMAS := 168.0
+const ALTO_NORMAS := 452.0
 const POS_BANDEJA := Vector2(808.0, 318.0)
 const POS_WALKIE := Vector2(812.0, 482.0)
 const POS_SELLO := Vector2(668.0, 562.0)
@@ -424,8 +428,9 @@ func _crear_mesa() -> void:
 	pp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mesa.add_child(pp)
 	lista_normas = VBoxContainer.new()
-	lista_normas.position = POS_PORTAPAPELES + Vector2(24.0, 50.0)
-	lista_normas.size = Vector2(194.0, 480.0)
+	lista_normas.position = POS_PORTAPAPELES + MARGEN_NORMAS
+	lista_normas.size = Vector2(ANCHO_NORMAS, ALTO_NORMAS)
+	lista_normas.clip_contents = true   # si hay muchos vetados, que no se salgan del papel
 	lista_normas.add_theme_constant_override("separation", 4)
 	lista_normas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mesa.add_child(lista_normas)
@@ -437,9 +442,10 @@ func _crear_mesa() -> void:
 	mv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mesa.add_child(mv)
 	lbl_fecha = _lbl(mesa, "", f_cond, 13, Color(0.85, 0.85, 0.92), POS_MOVIL + Vector2(8.0, 34.0), 112.0, HORIZONTAL_ALIGNMENT_CENTER)
-	lbl_hora = _lbl(mesa, _hora_texto(0.0), f_fina, 44, Color(0.95, 0.95, 1.0), POS_MOVIL + Vector2(8.0, 50.0), 112.0, HORIZONTAL_ALIGNMENT_CENTER)
+	lbl_hora = _lbl(mesa, _hora_texto(0.0), f_fina, 40, Color(0.95, 0.95, 1.0), POS_MOVIL + Vector2(8.0, 50.0), 112.0, HORIZONTAL_ALIGNMENT_CENTER)
 	lbl_dentro = _lbl(mesa, "", f_cond, 12, Color(0.75, 0.75, 0.85), POS_MOVIL + Vector2(14.0, 168.0), 100.0, HORIZONTAL_ALIGNMENT_LEFT)
-	_lbl(mesa, "Cierre de puerta " + _hora_texto(minutos_turno), f_cond, 11, Color(0.6, 0.6, 0.7), POS_MOVIL + Vector2(8.0, 218.0), 112.0, HORIZONTAL_ALIGNMENT_CENTER)
+	var cierre := _lbl(mesa, "Cierre de puerta\n" + _hora_texto(minutos_turno), f_cond, 11, Color(0.6, 0.6, 0.7), POS_MOVIL + Vector2(10.0, 206.0), 108.0, HORIZONTAL_ALIGNMENT_CENTER)
+	cierre.size = Vector2(108.0, 32.0)
 
 	# --- bandeja del cacheo
 	var bj := TextureRect.new()
@@ -703,8 +709,8 @@ func _iniciar() -> void:
 	for h in lista_normas.get_children():
 		lista_normas.remove_child(h)
 		h.queue_free()
-	var t := _lbl(lista_normas, "NORMAS DE LA PUERTA", f_cond_b, 15, Color(0.1, 0.1, 0.12), Vector2.ZERO, 194.0)
-	t.custom_minimum_size = Vector2(194.0, 22.0)
+	var t := _lbl(lista_normas, "NORMAS DE LA PUERTA", f_cond_b, 15, Color(0.1, 0.1, 0.12), Vector2.ZERO, ANCHO_NORMAS)
+	t.custom_minimum_size = Vector2(ANCHO_NORMAS, 22.0)
 	_fijar_hoy()
 	_generar_vetados()
 	_activar_normas(false)
@@ -775,13 +781,13 @@ func _activar_normas(avisar: bool) -> void:
 		normas.append(id)
 		var nueva := avisar and reloj > 0.5
 		var l := _lbl(lista_normas, "• " + str(NORMAS[id][0]), f_serif_i if nueva else f_cond, 13,
-			Color(0.55, 0.08, 0.08) if nueva else Color(0.12, 0.12, 0.15), Vector2.ZERO, 194.0)
+			Color(0.55, 0.08, 0.08) if nueva else Color(0.12, 0.12, 0.15), Vector2.ZERO, ANCHO_NORMAS)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		if id == "vetados":
-			var cab := _lbl(lista_normas, "VETADOS:", f_cond_b, 13, Color(0.55, 0.08, 0.08), Vector2.ZERO, 194.0)
-			cab.custom_minimum_size = Vector2(194.0, 18.0)
+			var cab := _lbl(lista_normas, "VETADOS:", f_cond_b, 13, Color(0.55, 0.08, 0.08), Vector2.ZERO, ANCHO_NORMAS)
+			cab.custom_minimum_size = Vector2(ANCHO_NORMAS, 18.0)
 			for v in vetados:
-				_lbl(lista_normas, "   " + str(v), f_serif, 12, Color(0.15, 0.12, 0.12), Vector2.ZERO, 194.0)
+				_lbl(lista_normas, "   " + str(v), f_serif, 12, Color(0.15, 0.12, 0.12), Vector2.ZERO, ANCHO_NORMAS)
 		if nueva:
 			l.modulate = Color(1, 1, 1, 0)
 			var tw := create_tween()
