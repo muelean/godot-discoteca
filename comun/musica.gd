@@ -37,6 +37,22 @@ const PISTAS := {
 		"bpm": 172.0,
 		"loop_offset": 7.15,
 	},
+	# 120 BPM, pero el patrón va en corcheas (2 cifras por tiempo), por eso bpm = 240
+	"discoteca_crazyfrog": {
+		"ruta": "res://mapa/musica/discoteca-crazyfrog.ogg",
+		"bpm": 240.0,
+		"loop_offset": 0.0,
+		"kicks": (
+			"1010 1011 1010 1110 1010 1011 1010 1110 " +   # compases 1-4
+			"1010 1011 1010 1110 1010 1011 1010 1110 " +   # compases 5-8
+			"0000 1010 1011 1010 1110 1010 1011 1010 " +   # compases 9-12
+			"1110 1010 1011 1010 1110 1010 1011 1010 " +   # compases 13-16
+			"1110 1010 1011 1010 1110 1010 1011 1010 " +   # compases 17-20
+			"1110 1010 1011 1010 1110 1010 1011 1010 " +   # compases 21-24
+			"1110 1010 1011 1010 1110 1010 1011 1010 " +   # compases 25-28
+			"1110"      # compás 29 (medio)
+		),
+	},
 }
 
 # volumen: dB que se suman a VOLUMEN_BASE · lowpass: frecuencia de corte en Hz · reactiva: si da golpes
@@ -44,6 +60,7 @@ const AMBIENTES := {
 	"mapa":   {"pista": "discoteca_principal", "volumen": 0.0,  "lowpass": SIN_FILTRO, "reactiva": true},
 	"acceso": {"pista": "discoteca_principal", "volumen": 0.0, "lowpass": 1000.0,      "reactiva": false},
 	"taser":  {"pista": "discoteca_jungle", "volumen": 3.0, "lowpass": SIN_FILTRO, "reactiva": false},
+	"wc":     {"pista": "discoteca_crazyfrog", "volumen": 3.0, "lowpass": SIN_FILTRO, "reactiva": true},
 }
 const SILENCIO := {"pista": "", "volumen": 0.0, "lowpass": SIN_FILTRO, "reactiva": false}
 

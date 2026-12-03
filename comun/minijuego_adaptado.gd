@@ -136,7 +136,7 @@ func _ready() -> void:
 	
 	# para que se pueda escuchar con F6
 	if get_parent() == get_tree().root:
-		Musica.poner("id_minijuego")
+		Musica.poner(id_minijuego)
 
 func noche() -> int:
 	return clampi(dificultad, 1, 3)
