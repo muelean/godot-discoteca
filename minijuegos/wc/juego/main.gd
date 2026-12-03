@@ -384,7 +384,8 @@ func _crear_audio() -> void:
 	ambiente.volume_db = -7.0
 	ambiente.finished.connect(ambiente.play)
 	add_child(ambiente)
-	ambiente.play()
+	# comentado por que se superpone el audio de muela
+	# ambiente.play()
 
 
 # ------------------------------------------------------------------ parámetros de dificultad
@@ -926,7 +927,7 @@ func _sfx(nombre: String, vol: float = 0.0, pitch: float = 1.0) -> void:
 		return
 	var p := AudioStreamPlayer.new()
 	p.stream = sonidos[nombre]
-	p.volume_db = vol
+	p.volume_db = vol -8.0
 	p.pitch_scale = pitch
 	add_child(p)
 	p.finished.connect(p.queue_free)
